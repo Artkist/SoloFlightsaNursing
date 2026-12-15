@@ -93,20 +93,29 @@ STUDY MATERIAL:
 
         return jsonify({"cards": clean_cards[:20]})
 
+    
     except requests.exceptions.Timeout:
-        return jsonify({"error": "The AI request took too long. Try again with shorter study material."}), 504
+        return jsonify({
+            "error": "The AI request took too long. Try again with shorter study material."
+        }), 504
+
     except requests.exceptions.RequestException as e:
-    print("AI Gateway connection error:", str(e))
+        print("AI Gateway connection error:", str(e))
 
-    if e.response is not None:
-        print("Gateway status:", e.response.status_code)
-        print("Gateway response:", e.response.text[:1000])
+        if e.response is not None:
+            print("Gateway status:", e.response.status_code)
+            print("Gateway response:", e.response.text[:1000])
 
-    return jsonify({
-        "error": "AI Gateway request failed. Check the Vercel runtime logs."
-    }), 502
-    except (KeyError, ValueError, json.JSONDecodeError):
-        return jsonify({"error": "The AI returned an unexpected format. Please try generating the cards again."}), 502
+        return jsonify({
+            "error": "AI Gateway request failed. Check the Vercel runtime logs."
+        }), 502
+
+    except (KeyError, ValueError, json.JSONDecodeError) as e:
+        print("AI response parsing error:", str(e))
+        return jsonify({
+            "error": "The AI returned an unexpected format. Please try again."
+        }), 502
+
 
 if __name__ == "__main__":
     app.run(debug=True)
