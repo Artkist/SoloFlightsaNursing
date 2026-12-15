@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoloFlightsANursing | Study Cards</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="top-strip"></header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-mark">SF</span><span>SoloFlights<span class="red">ANursing</span></span></div>
+    <span class="nav-label">NURSING STUDY TOOL</span>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> YOUR STUDY SPACE</div>
+      <h1>Learn it. <span class="red">Remember it.</span></h1>
+      <p>Turn your nursing notes into focused question-and-answer flashcards.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <section class="panel input-panel" id="inputPanel">
+      <div class="section-heading">
+        <div>
+          <span class="step">01</span>
+          <h2>Paste your study material</h2>
+        </div>
+        <span class="tag">AI FLASHCARD MAKER</span>
+      </div>
+      <label for="material">Your notes, textbook summary, or review material</label>
+      <textarea id="material" placeholder="Paste your nursing study material here…&#10;&#10;Example: The heart has four chambers: two atria and two ventricles. The right side pumps blood to the lungs, while the left side pumps blood to the body."></textarea>
+      <div class="form-bottom">
+        <div class="count-control">
+          <label for="cardCount">Number of cards</label>
+          <select id="cardCount">
+            <option value="5">5 cards</option>
+            <option value="10" selected>10 cards</option>
+            <option value="15">15 cards</option>
+            <option value="20">20 cards</option>
+          </select>
+        </div>
+        <button id="generateBtn" class="primary-btn"><span>Generate flashcards</span><span>→</span></button>
+      </div>
+      <p class="privacy-note"><span>✦</span> AI-generated study aids may contain errors. Always verify medical content with your class materials and trusted references.</p>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <section class="study-section" id="studySection" hidden>
+      <div class="section-heading">
+        <div><span class="step">02</span><h2>Flashcard review</h2></div>
+        <div class="progress-text" id="progressText">CARD 1 OF 10</div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <button class="flashcard" id="flashcard" aria-label="Flip flashcard">
+        <span class="card-top"><span id="cardLabel">QUESTION</span><span class="flip-hint">TAP TO FLIP ↻</span></span>
+        <span class="card-content" id="cardContent">Your question will appear here.</span>
+        <span class="card-bottom"><span class="mini-logo">SF</span><span id="flipLabel">Tap card to reveal answer</span></span>
+      </button>
+      <div class="controls">
+        <button class="secondary-btn" id="prevBtn">← Previous</button>
+        <button class="primary-btn" id="nextBtn">Next card →</button>
+      </div>
+      <div class="small-actions">
+        <button id="shuffleBtn">↻ Shuffle cards</button>
+        <button id="newSetBtn">＋ Make a new set</button>
+      </div>
+    </section>
+
+    <footer><span class="footer-mark">SF</span><span>SoloFlightsANursing</span><span class="footer-divider">|</span><span>Study with purpose.</span></footer>
+  </main>
+  <script>
+    let cards = [];
+    let current = 0;
+    let flipped = false;
+
+    const material = document.getElementById("material");
+    const generateBtn = document.getElementById("generateBtn");
+    const errorBox = document.getElementById("error");
+    const studySection = document.getElementById("studySection");
+    const flashcard = document.getElementById("flashcard");
+    const cardContent = document.getElementById("cardContent");
+    const cardLabel = document.getElementById("cardLabel");
+    const flipLabel = document.getElementById("flipLabel");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+
+    generateBtn.addEventListener("click", async () => {
+      errorBox.hidden = true;
+      const text = material.value.trim();
+      if (text.length < 30) {
+        errorBox.textContent = "Paste at least a few sentences of study material first.";
+        errorBox.hidden = false;
+        return;
+      }
+      generateBtn.disabled = true;
+      generateBtn.innerHTML = "<span>Creating your cards…</span><span>✦</span>";
+      try {
+        const response = await fetch("/generate", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({material: text, count: document.getElementById("cardCount").value})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Something went wrong.");
+        cards = data.cards;
+        current = 0;
+        flipped = false;
+        studySection.hidden = false;
+        renderCard();
+        studySection.scrollIntoView({behavior: "smooth", block: "start"});
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.innerHTML = "<span>Generate flashcards</span><span>→</span>";
+      }
+    });
+
+    function renderCard() {
+      const card = cards[current];
+      cardContent.textContent = flipped ? card.answer : card.question;
+      cardLabel.textContent = flipped ? "ANSWER" : "QUESTION";
+      flipLabel.textContent = flipped ? "Tap card to see question" : "Tap card to reveal answer";
+      progressText.textContent = `CARD ${current + 1} OF ${cards.length}`;
+      progressBar.style.width = `${((current + 1) / cards.length) * 100}%`;
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").textContent = current === cards.length - 1 ? "Finish review ✓" : "Next card →";
+    }
+
+    flashcard.addEventListener("click", () => {
+      if (!cards.length) return;
+      flipped = !flipped;
+      renderCard();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (current > 0) current--;
+      flipped = false;
+      renderCard();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      current = current === cards.length - 1 ? 0 : current + 1;
+      flipped = false;
+      renderCard();
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      current = 0;
+      flipped = false;
+      renderCard();
+    });
+
+    document.getElementById("newSetBtn").addEventListener("click", () => {
+      studySection.hidden = true;
+      document.getElementById("inputPanel").scrollIntoView({behavior: "smooth"});
+    });
+  </script>
+</body>
+</html>
