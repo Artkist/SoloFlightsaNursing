@@ -95,8 +95,16 @@ STUDY MATERIAL:
 
     except requests.exceptions.Timeout:
         return jsonify({"error": "The AI request took too long. Try again with shorter study material."}), 504
-    except requests.exceptions.RequestException:
-        return jsonify({"error": "Could not reach the AI service. Check your AI Gateway setup and try again."}), 502
+    except requests.exceptions.RequestException as e:
+    print("AI Gateway connection error:", str(e))
+
+    if e.response is not None:
+        print("Gateway status:", e.response.status_code)
+        print("Gateway response:", e.response.text[:1000])
+
+    return jsonify({
+        "error": "AI Gateway request failed. Check the Vercel runtime logs."
+    }), 502
     except (KeyError, ValueError, json.JSONDecodeError):
         return jsonify({"error": "The AI returned an unexpected format. Please try generating the cards again."}), 502
 
