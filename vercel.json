@@ -4,13 +4,12 @@
     {
       "src": "api/index.py",
       "use": "@vercel/python"
+    },
+    {
+      "src": "static/**",
+      "use": "@vercel/static"
     }
   ],
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "{templates/**,static/**}"
-    }
-  },
   "routes": [
     {
       "src": "/static/(.*)",
@@ -22,3 +21,4 @@
     }
   ]
 }
+
