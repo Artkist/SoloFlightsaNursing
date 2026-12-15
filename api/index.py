@@ -3,7 +3,11 @@ import json
 import requests
 from flask import Flask, render_template, request, jsonify
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="../templates",
+    static_folder="../static"
+)
 
 @app.route("/", methods=["GET"])
 def home():
