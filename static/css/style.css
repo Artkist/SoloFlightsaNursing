@@ -88,3 +88,84 @@ footer { display: flex; align-items: center; gap: 10px; border-top: 1px solid va
   .controls button { min-width: 0; flex: 1; }
   .small-actions { gap: 14px; }
 }
+
+
+/* ===== RED AND WHITE STRIPE THEME ===== */
+
+:root {
+  --stripe: repeating-linear-gradient(
+    135deg,
+    #c9273b 0px,
+    #c9273b 5px,
+    #ffffff 5px,
+    #ffffff 10px
+  );
+}
+
+/* Top strip */
+.top-strip {
+  height: 12px;
+  background: var(--stripe);
+}
+
+/* Logo backgrounds */
+.brand-mark,
+.footer-mark,
+.mini-logo {
+  background: var(--stripe);
+  color: #a91e30;
+  text-shadow: 0 0 2px white;
+}
+
+/* Red text */
+.red,
+.eyebrow,
+.progress-text,
+.card-top {
+  background: var(--stripe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Decorative accents */
+.dot,
+.hero-line,
+#progressBar {
+  background: var(--stripe);
+}
+
+/* Number badge */
+.step {
+  background: var(--stripe);
+  color: #a91e30;
+}
+
+/* Panel top border */
+.panel {
+  position: relative;
+  border-top: 4px solid transparent;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--stripe);
+  border-radius: 12px 12px 0 0;
+  pointer-events: none;
+}
+
+/* Keep Generate button solid red */
+.primary-btn {
+  background: #c9273b;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #a91e30;
+}
+
