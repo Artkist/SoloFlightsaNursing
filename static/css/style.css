@@ -8,7 +8,16 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, Arial, sans-serif; }
-.top-strip { height: 7px; background: linear-gradient(90deg, var(--red) 0 25%, #fff 25% 29%, var(--red) 29% 100%); }
+.top-strip {
+  height: 12px;
+  background: repeating-linear-gradient(
+    135deg,
+    #c9273b 0px,
+    #c9273b 5px,
+    #ffffff 5px,
+    #ffffff 10px
+  );
+}
 .nav { height: 72px; padding: 0 max(24px, calc((100% - 1000px) / 2)); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.4px; }
 .brand-mark, .footer-mark, .mini-logo { display: grid; place-items: center; background: var(--red); color: #fff; font-weight: 800; }
