@@ -7,13 +7,13 @@
   --line: #e8e6e8;
   --soft: #fff6f7;
 
-  /* Bold diagonal stripe pattern */
+  /* Diagonal stripes with narrow white gaps */
   --stripe: repeating-linear-gradient(
     135deg,
     #c9273b 0px,
     #c9273b 18px,
     #ffffff 18px,
-    #ffffff 28px
+    #ffffff 23px
   );
 }
 
@@ -32,7 +32,7 @@ body {
 /* TOP STRIPE */
 .top-strip {
   height: 14px;
-  background: var(--stripe) !important;
+  background: var(--stripe);
 }
 
 /* NAVIGATION */
@@ -54,14 +54,14 @@ body {
   letter-spacing: -.4px;
 }
 
-/* STRIPED LOGOS */
+/* LOGOS */
 .brand-mark,
 .footer-mark,
 .mini-logo {
   display: grid;
   place-items: center;
   background: var(--stripe);
-  color: #a91e30;
+  color: var(--red-dark);
   font-weight: 800;
   text-shadow: 0 0 3px white;
 }
@@ -71,17 +71,6 @@ body {
   height: 35px;
   border-radius: 9px;
   font-size: 12px;
-}
-
-/* STRIPED TEXT */
-.red,
-.eyebrow,
-.progress-text,
-.card-top {
-  background: var(--stripe);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .nav-label {
@@ -106,6 +95,7 @@ body {
   display: flex;
   align-items: center;
   gap: 9px;
+  color: var(--red);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.7px;
@@ -124,6 +114,10 @@ h1 {
   font-size: clamp(34px, 6vw, 52px);
   letter-spacing: -2px;
   line-height: 1.1;
+}
+
+.red {
+  color: var(--red);
 }
 
 .hero p {
@@ -151,7 +145,6 @@ h1 {
   box-shadow: 0 10px 35px rgba(34, 20, 25, .045);
 }
 
-/* Diagonal striped panel border */
 .panel::before {
   content: "";
   position: absolute;
@@ -182,7 +175,7 @@ h1 {
 .step {
   font-size: 11px;
   font-weight: 800;
-  color: #a91e30;
+  color: var(--red-dark);
   background: var(--stripe);
   padding: 8px 9px;
   border-radius: 6px;
@@ -270,10 +263,10 @@ select {
   transition: .2s;
 }
 
-/* GENERATE BUTTON STAYS SOLID RED */
+/* GENERATE BUTTON: SOLID RED */
 .primary-btn {
   background: #c9273b;
-  color: white;
+  color: #ffffff;
 }
 
 .primary-btn:hover {
@@ -305,10 +298,7 @@ select {
 }
 
 .privacy-note span {
-  background: var(--stripe);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--red);
   margin-right: 5px;
 }
 
@@ -329,6 +319,7 @@ select {
 
 .progress-text {
   font-size: 10px;
+  color: var(--red);
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -371,6 +362,10 @@ select {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
+}
+
+.card-top {
+  color: var(--red);
 }
 
 .flip-hint {
